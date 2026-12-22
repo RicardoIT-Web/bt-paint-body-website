@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeria de trabalhos | Bruno Tiopisto, Pintura e Bate-Chapas</title>
+  <meta name="description" content="Fotografias de trabalhos de pintura e bate-chapas realizados na oficina Bruno Tiopisto, em Santiago do Cacém.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bt-paint-body-website.onrender.com/galeria.html">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Partilha em redes sociais (Facebook, WhatsApp, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:site_name" content="Bruno Tiopisto · Pintura e Bate-Chapas">
+  <meta property="og:title" content="Galeria de trabalhos | Bruno Tiopisto, Pintura e Bate-Chapas">
+  <meta property="og:description" content="Fotografias de trabalhos de pintura e bate-chapas realizados na nossa oficina em Santiago do Cacém.">
+  <meta property="og:url" content="https://bt-paint-body-website.onrender.com/galeria.html">
+  <meta property="og:image" content="https://bt-paint-body-website.onrender.com/assets/logo/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logótipo Bruno Tiopisto, Pintura e Bate-Chapas">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/icon-32.png">
+  <link rel="apple-touch-icon" href="assets/logo/icon-180.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="index.html" aria-label="Bruno Tiopisto, início">
+        <picture><source srcset="assets/logo/logo-200.webp" type="image/webp"><img src="assets/logo/logo-200.png" alt="" width="79" height="48"></picture>
+        <span>Bruno Tiopisto</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav" class="nav">
+        <a href="galeria.html" aria-current="page">Galeria</a>
+        <a href="index.html#como-funciona">Como funciona</a>
+        <a href="index.html#orcamento">Orçamento</a>
+        <a href="index.html#contactos">Contactos</a>
+        <a class="btn btn-small" href="index.html#orcamento">Pedir orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section gallery-page" id="trabalhos">
+      <div class="container">
+        <h1>Trabalhos realizados</h1>
+        <p class="section-lead">Alguns dos carros que já passaram pela nossa oficina. Toque numa fotografia para a ver em grande.</p>
+        <p class="gallery-empty" id="gallery-empty" hidden>Em breve, fotografias dos nossos trabalhos.</p>
+        <ul class="gallery" id="gallery"></ul>
+        <button class="btn btn-ghost gallery-more" id="gallery-more" type="button" hidden>Ver mais fotografias</button>
+        <p class="gallery-cta"><a class="btn" href="index.html#orcamento">Pedir orçamento</a></p>
+      </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografia do trabalho" hidden>
+      <button class="lb-close" type="button" aria-label="Fechar">&times;</button>
+      <button class="lb-nav lb-prev" type="button" aria-label="Fotografia anterior">&#8249;</button>
+      <figure>
+        <img alt="">
+        <figcaption></figcaption>
+      </figure>
+      <button class="lb-nav lb-next" type="button" aria-label="Fotografia seguinte">&#8250;</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <picture><source srcset="assets/logo/logo-200.webp" type="image/webp"><img src="assets/logo/logo-200.png" alt="" width="82" height="50" loading="lazy"></picture>
+      <p>&copy; <span id="year">2026</span> Bruno Tiopisto · Pintura e Bate-Chapas</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

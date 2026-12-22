@@ -4,7 +4,7 @@
 //   node scripts/set-site-url.mjs https://www.example.pt
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const FILES = ['index.html', 'robots.txt', 'sitemap.xml'];
+const FILES = ['index.html', 'galeria.html', 'robots.txt', 'sitemap.xml'];
 const CURRENT = 'https://bt-paint-body-website.onrender.com';
 
 const next = (process.argv[2] || '').replace(/\/+$/, '');

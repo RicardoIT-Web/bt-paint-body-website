@@ -28,7 +28,9 @@ function slug(file) {
     .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'foto';
 }
 
-// When the photo was added to the repo (newest first on the site).
+// When the photo was added to the repo. The site shows photos in upload order
+// (first uploaded first); within one upload, the order the photos were picked,
+// which the admin page keeps in the file names.
 function addedAt(file) {
   try {
     const out = execFileSync('git', ['log', '--diff-filter=A', '--follow', '--format=%ct', '--', file], { cwd: ROOT }).toString().trim().split('\n').pop();
@@ -66,6 +68,6 @@ for (const f of files) {
   }
 }
 
-items.sort((a, b) => b.added - a.added || a.src.localeCompare(b.src));
+items.sort((a, b) => a.added - b.added || a.src.localeCompare(b.src));
 await writeFile(MANIFEST, JSON.stringify({ photos: items.map(({ added, ...p }) => p) }, null, 2) + '\n');
 console.log(`${items.length} photo(s) in galeria/galeria.json`);

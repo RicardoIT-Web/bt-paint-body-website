@@ -21,6 +21,7 @@ The photo upload is the only part that needs something outside a static site, be
 .
 ├── README.md
 ├── index.html               # home page (Portuguese)
+├── galeria.html             # gallery of past works
 ├── robots.txt, sitemap.xml, site.webmanifest
 ├── css/style.css
 ├── js/main.js               # mobile menu, photo previews, form submit
@@ -43,14 +44,14 @@ Before going live, set the form `action` in `index.html` to a real endpoint (e.g
 
 ## Gallery of past works
 
-The "Trabalhos realizados" section shows photos of finished jobs. It stays hidden until there is at least one photo.
+The gallery page (`galeria.html`, "Galeria" in the menu) shows photos of finished jobs.
 
 The owner adds and removes photos from the **admin page** (`admin/`, a small app on Render with a username and password, no GitHub account needed). See [admin/README.md](admin/README.md).
 
 Photos can also be uploaded straight to `galeria/fotos/` on GitHub (**Add file → Upload files → Commit changes**), from a phone or a computer. A GitHub Action (`.github/workflows/galeria.yml`) then makes web-size images and thumbnails in `galeria/web/` and `galeria/mini/`, updates `galeria/galeria.json` and commits them, and Render redeploys the site. It takes a few minutes. Deleting a photo from `galeria/fotos/` removes it from the site the same way.
 
 - The file name becomes the caption (`Peugeot 308 - para-choques.jpg` → "Peugeot 308 - para-choques"). Camera names such as `IMG_1234.jpg` get no caption.
-- Newest photos are shown first, 12 at a time with a "Ver mais" button.
+- Photos are shown in the order they were uploaded (first uploaded first; within one upload, the order they were picked), 24 at a time with a "Ver mais" button.
 - To rebuild locally: `npm install && npm run galeria`.
 
 Instructions in Portuguese for the owner are in `galeria/fotos/LEIA-ME.md`.

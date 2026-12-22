@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
-Disallow: /scripts/
 
 Sitemap: https://bt-paint-body-website.onrender.com/sitemap.xml
