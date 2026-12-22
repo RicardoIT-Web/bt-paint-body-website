@@ -40,7 +40,10 @@ app.use((req, res, next) => {
   });
   next();
 });
-app.use(express.json({ limit: '100mb' }));
+// Small bodies everywhere; the large limit is only for photo uploads, and only
+// after the login check (see POST /api/photos), so strangers can't send 100 MB.
+const smallJson = express.json({ limit: '10kb' });
+const uploadJson = express.json({ limit: '100mb' });
 
 // ---------- sessions (signed cookie, no storage needed) ----------
 const sign = (data) => crypto.createHmac('sha256', SESSION_SECRET).update(data).digest('base64url');
@@ -69,27 +72,58 @@ function auth(req, res, next) {
 // Same-site check for state-changing requests (on top of SameSite=Strict)
 function sameOrigin(req, res, next) {
   const origin = req.get('origin');
-  if (origin && new URL(origin).host !== req.get('host')) return res.status(403).json({ error: 'Pedido recusado.' });
+  let host = null;
+  try { host = origin ? new URL(origin).host : null; } catch { /* "null" or malformed */ }
+  if (origin && host !== req.get('host')) return res.status(403).json({ error: 'Pedido recusado.' });
   next();
 }
 
-// ---------- login with simple brute-force protection ----------
-const attempts = new Map(); // ip -> { n, until }
+// ---------- login with brute-force protection ----------
+// Per address: 5 wrong passwords -> that address waits 15 minutes.
+// Site-wide: 30 wrong passwords within an hour (from any mix of addresses)
+// -> all logins pause for 30 minutes. Counters live in memory, so a restart
+// clears them; a long random ADMIN_PASSWORD is still essential.
+const PER_IP_MAX = 5, PER_IP_LOCK = 15 * 60e3;
+const GLOBAL_MAX = 30, GLOBAL_WINDOW = 60 * 60e3, GLOBAL_LOCK = 30 * 60e3;
+const attempts = new Map(); // ip -> { n, until, last }
+let globalFails = []; // timestamps of recent failed logins
+let globalUntil = 0;
+function recordFailure(ip) {
+  const now = Date.now();
+  const a = attempts.get(ip) || { n: 0, until: 0 };
+  a.n += 1; a.last = now;
+  if (a.n >= PER_IP_MAX) { a.n = 0; a.until = now + PER_IP_LOCK; }
+  attempts.set(ip, a);
+  globalFails = globalFails.filter((t) => t > now - GLOBAL_WINDOW);
+  globalFails.push(now);
+  if (globalFails.length >= GLOBAL_MAX) {
+    globalUntil = now + GLOBAL_LOCK; globalFails = [];
+    console.warn('Login paused for everyone: too many failed attempts');
+  }
+}
+// Forget old entries so the map can't grow without limit
+setInterval(() => {
+  const now = Date.now();
+  for (const [ip, a] of attempts) if (a.until < now && a.last < now - PER_IP_LOCK) attempts.delete(ip);
+}, 10 * 60e3).unref();
 function safeEqual(a, b) {
   const ha = crypto.createHash('sha256').update(String(a)).digest();
   const hb = crypto.createHash('sha256').update(String(b)).digest();
   return crypto.timingSafeEqual(ha, hb);
 }
-app.post('/api/login', sameOrigin, (req, res) => {
+app.post('/api/login', sameOrigin, smallJson, (req, res) => {
   const ip = req.ip;
-  const a = attempts.get(ip) || { n: 0, until: 0 };
-  if (a.until > Date.now()) return res.status(429).json({ error: 'Demasiadas tentativas. Tente daqui a 15 minutos.' });
-  const { user = '', password = '' } = req.body || {};
+  const a = attempts.get(ip);
+  if (globalUntil > Date.now() || (a && a.until > Date.now())) {
+    return res.status(429).json({ error: 'Demasiadas tentativas. Tente novamente mais tarde.' });
+  }
+  const { user, password } = req.body || {};
+  if (typeof user !== 'string' || typeof password !== 'string' || password.length > 500) {
+    return res.status(400).json({ error: 'Pedido inválido.' });
+  }
   const ok = safeEqual(user.trim().toLowerCase(), ADMIN_USER.toLowerCase()) & safeEqual(password, ADMIN_PASSWORD);
   if (!ok) {
-    a.n += 1;
-    if (a.n >= 5) { a.n = 0; a.until = Date.now() + 15 * 60e3; }
-    attempts.set(ip, a);
+    recordFailure(ip);
     return res.status(401).json({ error: 'Utilizador ou palavra-passe incorretos.' });
   }
   attempts.delete(ip);
@@ -157,7 +191,7 @@ function fileName(caption, ext, i) {
 }
 
 // Upload several photos as ONE commit (git data API), so the Action runs once.
-app.post('/api/photos', auth, sameOrigin, async (req, res) => {
+app.post('/api/photos', auth, sameOrigin, uploadJson, async (req, res) => {
   const files = Array.isArray(req.body?.files) ? req.body.files : [];
   if (!files.length) return res.status(400).json({ error: 'Escolha pelo menos uma fotografia.' });
   if (files.length > MAX_FILES) return res.status(400).json({ error: `Máximo de ${MAX_FILES} fotografias de cada vez.` });
@@ -206,5 +240,12 @@ app.delete('/api/photos/:name', auth, sameOrigin, async (req, res) => {
 
 app.get('/healthz', (req, res) => res.send('ok'));
 app.use(express.static(path.join(path.dirname(new URL(import.meta.url).pathname), 'public'), { index: 'index.html' }));
+
+// Errors (e.g. a malformed or oversized body) get a short reply, never a stack trace
+app.use((err, req, res, next) => {
+  const status = err.status || err.statusCode || 500;
+  if (status >= 500) console.error(err);
+  res.status(status).json({ error: status === 413 ? 'Pedido demasiado grande.' : 'Pedido inválido.' });
+});
 
 app.listen(PORT, () => console.log(`Admin on :${PORT}`));
