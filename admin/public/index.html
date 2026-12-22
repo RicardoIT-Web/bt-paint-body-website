@@ -29,12 +29,19 @@
     <section id="app-view" hidden>
       <div class="card">
         <h1>Adicionar fotografias</h1>
-        <p class="hint">Escolha até 10 fotografias de trabalhos terminados. Pode escrever uma legenda para cada uma (ex.: "Peugeot 308 · para-choques").</p>
-        <label class="pick">
-          <input id="files" type="file" accept="image/*" multiple>
-          <strong>Escolher fotografias</strong>
-          <span>da galeria do telemóvel ou do computador</span>
-        </label>
+        <p class="hint">Tire uma fotografia ou escolha até 10 da galeria. Pode escrever uma legenda para cada uma (ex.: "Peugeot 308 · para-choques").</p>
+        <div class="pick-row">
+          <label class="pick pick-camera">
+            <input id="camera" type="file" accept="image/*" capture="environment">
+            <strong>📷 Tirar fotografia</strong>
+            <span>abre a câmara do telemóvel</span>
+          </label>
+          <label class="pick">
+            <input id="files" type="file" accept="image/*" multiple>
+            <strong>Escolher fotografias</strong>
+            <span>da galeria do telemóvel ou do computador</span>
+          </label>
+        </div>
         <ul id="queue" class="queue"></ul>
         <p class="msg" id="upload-msg" role="status"></p>
         <button id="upload" class="btn" type="button" hidden>Publicar no site</button>

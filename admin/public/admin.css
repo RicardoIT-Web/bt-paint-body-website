@@ -33,3 +33,7 @@ input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px #
 .photos .del { color: #c62828; justify-self: start; padding: 2px 0; font-size: .85rem; }
 .row-head { display: flex; justify-content: space-between; align-items: center; }
 @media (max-width: 480px) { .queue li { grid-template-columns: 72px 1fr auto; } }
+.pick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pick-camera { background: var(--green); border-style: solid; }
+.pick-camera strong { color: #12170a; } .pick-camera span { color: #1f2a10; }
+@media (max-width: 480px) { .pick-row { grid-template-columns: 1fr; } }
