@@ -39,7 +39,7 @@
   $('logout').addEventListener('click', function () { api('POST', '/api/logout').then(function () { show(false); }); });
 
   // ---- choose photos ----
-  $('files').addEventListener('change', function (e) {
+  function addPicked(e) {
     Array.prototype.forEach.call(e.target.files, function (file) {
       if (!/^image\//.test(file.type) && !/\.(heic|heif)$/i.test(file.name)) return;
       if (queue.length >= MAX_FILES) { say($('upload-msg'), 'Máximo de ' + MAX_FILES + ' fotografias de cada vez.', 'error'); return; }
@@ -47,7 +47,11 @@
     });
     e.target.value = '';
     renderQueue();
-  });
+    // Bring the "Publicar" button into view so it's one tap after the photo
+    if (queue.length) $('upload').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  $('files').addEventListener('change', addPicked);
+  $('camera').addEventListener('change', addPicked);
 
   function renderQueue() {
     var ul = $('queue'); ul.innerHTML = '';
