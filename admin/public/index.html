@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Galeria · Área do Bruno</title>
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.png" alt="" width="66" height="40">
+    <span>Área do Bruno · Galeria</span>
+    <button id="logout" class="link" type="button" hidden>Sair</button>
+  </header>
+
+  <main>
+    <section id="login-view" class="card narrow" hidden>
+      <h1>Iniciar sessão</h1>
+      <form id="login-form">
+        <label>Utilizador<input name="user" autocomplete="username" autocapitalize="none" required></label>
+        <label>Palavra-passe<input name="password" type="password" autocomplete="current-password" required></label>
+        <p class="msg" id="login-msg" role="status"></p>
+        <button class="btn" type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <section id="app-view" hidden>
+      <div class="card">
+        <h1>Adicionar fotografias</h1>
+        <p class="hint">Escolha até 10 fotografias de trabalhos terminados. Pode escrever uma legenda para cada uma (ex.: "Peugeot 308 · para-choques").</p>
+        <label class="pick">
+          <input id="files" type="file" accept="image/*" multiple>
+          <strong>Escolher fotografias</strong>
+          <span>da galeria do telemóvel ou do computador</span>
+        </label>
+        <ul id="queue" class="queue"></ul>
+        <p class="msg" id="upload-msg" role="status"></p>
+        <button id="upload" class="btn" type="button" hidden>Publicar no site</button>
+      </div>
+
+      <div class="card">
+        <div class="row-head">
+          <h2>Fotografias no site</h2>
+          <button id="refresh" class="link" type="button">Atualizar</button>
+        </div>
+        <p class="hint">Novas fotografias aparecem no site em poucos minutos.</p>
+        <p class="msg" id="list-msg" role="status"></p>
+        <ul id="photos" class="photos"></ul>
+      </div>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>

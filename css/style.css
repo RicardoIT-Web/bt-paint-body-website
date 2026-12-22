@@ -113,3 +113,30 @@ h3 { font-size: 1.05rem; }
 
 .brand img { height: 48px; width: auto; }
 .site-footer img { height: 50px; width: auto; }
+
+/* Gallery */
+[hidden] { display: none !important; }
+.gallery { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.gallery button { font: inherit; display: block; width: 100%; padding: 0; border: 0; background: var(--bg-alt); border-radius: var(--radius); overflow: hidden; cursor: zoom-in; position: relative; aspect-ratio: 4 / 3; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.gallery button:hover img { transform: scale(1.05); }
+.gallery .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,.75)); color: #fff; font-size: .85rem; font-weight: 600; text-align: left; }
+.gallery-more { display: block; margin: 26px auto 0; }
+.lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.92); display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; }
+.lightbox figure { margin: 0; grid-column: 2; display: grid; justify-items: center; gap: 10px; min-width: 0; }
+.lightbox img { max-width: 100%; max-height: calc(100vh - 110px); max-height: calc(100dvh - 110px); width: auto; border-radius: 6px; }
+.lightbox figcaption { color: #e8ecee; text-align: center; font-size: .95rem; min-height: 1.4em; }
+.lb-nav, .lb-close { background: none; border: 0; color: #fff; cursor: pointer; font-size: 3rem; line-height: 1; padding: 8px; }
+.lb-nav:hover, .lb-close:hover { color: var(--green); }
+.lb-prev { grid-column: 1; grid-row: 1; }
+.lb-next { grid-column: 3; grid-row: 1; }
+.lb-close { position: absolute; top: 8px; right: 12px; font-size: 2.6rem; z-index: 1; }
+body.lb-open { overflow: hidden; }
+@media (max-width: 560px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .gallery .cap { font-size: .75rem; padding: 18px 8px 6px; }
+  .lightbox { grid-template-columns: 1fr; }
+  .lightbox figure { grid-column: 1; grid-row: 1; padding: 0 8px; }
+  .lb-nav { position: absolute; bottom: 10px; font-size: 2.4rem; }
+  .lb-prev { left: 20px; } .lb-next { right: 20px; }
+}

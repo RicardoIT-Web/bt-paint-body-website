@@ -1,0 +1,10 @@
+{
+  "name": "bt-galeria-admin",
+  "private": true,
+  "description": "Admin login for the shop owner to add and remove gallery photos without GitHub.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "express": "^5.1.0" }
+}
