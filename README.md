@@ -25,13 +25,10 @@ The photo upload is the only part that needs something outside a static site, be
 ├── js/main.js               # mobile menu, photo previews, form submit
 └── assets/
     └── logo/
-        ├── logo.svg                 # main badge, transparent background (use this on the site)
-        ├── logo-600.png / -1200 / -2400.png
-        ├── logo-on-dark.svg         # badge on a dark background
-        ├── logo-on-dark-1200.png / -2400.png
-        ├── logo-icon.svg            # car mark only, square (favicon / app icon)
-        ├── icon-32.png / -180.png / -512.png
-        └── source/build_logo.py     # script that regenerates all logo files
+        ├── logo.png                 # main badge, transparent background (full size)
+        ├── logo-600.png / -1200.png # web sizes (used on the site)
+        ├── icon-32 / -180 / -512.png# favicon and app icons
+        └── source/                  # original supplied file + transparency script
 ```
 
 Before going live, set the form `action` in `index.html` to a real endpoint (e.g. a Formspree form ID) so photo uploads reach the owner.
@@ -58,11 +55,4 @@ Any static host works (GitHub Pages, Netlify, Cloudflare Pages, Render static si
 
 ## Brand
 
-| Use | Colour |
-| --- | --- |
-| Green (text, frame) | `#8DC63F` |
-| Green gradient (car) | `#B2E05A` → `#6AAE34` |
-| Light grey (rim, subtitle) | `#D9DEE2` |
-| Charcoal (background) | `#232628` |
-
-Fonts: **Orbitron** Bold for the name, **Open Sans** Bold for "Pintura e Bate-Chapas" (both free Google Fonts). In the logo files the text is already converted to outlines, so they display the same everywhere.
+The logo is the badge supplied by the owner (neon green, black and white). The site uses the same green for buttons and accents.
