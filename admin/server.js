@@ -177,7 +177,7 @@ app.get('/api/photos', auth, async (req, res) => {
     const photos = list.filter((f) => f.type === 'file' && EXT.test(f.name)).map((f) => {
       const thumb = `galeria/mini/${slug(f.name)}.webp`;
       return { name: f.name, sha: f.sha, caption: captionOf(f.name), thumb: live.has(thumb) ? `${SITE_URL}/${thumb}` : null };
-    }).sort((a, b) => b.name.localeCompare(a.name));
+    }).sort((a, b) => a.name.localeCompare(b.name));
     res.json({ photos });
   } catch (e) {
     res.status(502).json({ error: 'Não foi possível ler a galeria. Tente novamente.' });

@@ -140,3 +140,9 @@ body.lb-open { overflow: hidden; }
   .lb-nav { position: absolute; bottom: 10px; font-size: 2.4rem; }
   .lb-prev { left: 20px; } .lb-next { right: 20px; }
 }
+
+/* Gallery page */
+.gallery-page h1 { font-size: clamp(1.6rem, 4.5vw, 2.4rem); }
+.gallery-empty { color: var(--muted); font-size: 1.05rem; }
+.gallery-cta { text-align: center; margin: 36px 0 0; }
+.nav a[aria-current="page"] { color: var(--green); }

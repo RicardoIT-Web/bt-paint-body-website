@@ -14,6 +14,9 @@
   toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
   nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
 
+  // Quote form (home page only)
+  if (!document.getElementById('quote-form')) return;
+
   // Photo picker with thumbnails
   var input = document.getElementById('photos');
   var list = document.getElementById('previews');
