@@ -26,6 +26,7 @@
         <span></span><span></span><span></span>
       </button>
       <nav id="nav" class="nav">
+        <a href="#trabalhos" data-gallery-link hidden>Trabalhos</a>
         <a href="#como-funciona">Como funciona</a>
         <a href="#orcamento">Orçamento</a>
         <a href="#contactos">Contactos</a>
@@ -60,6 +61,24 @@
       </div>
     </section>
 
+    <section class="section" id="trabalhos" hidden>
+      <div class="container">
+        <h2>Trabalhos realizados</h2>
+        <p class="section-lead">Alguns dos carros que já passaram pela nossa oficina.</p>
+        <ul class="gallery" id="gallery"></ul>
+        <button class="btn btn-ghost gallery-more" id="gallery-more" type="button" hidden>Ver mais fotografias</button>
+      </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografia do trabalho" hidden>
+      <button class="lb-close" type="button" aria-label="Fechar">&times;</button>
+      <button class="lb-nav lb-prev" type="button" aria-label="Fotografia anterior">&#8249;</button>
+      <figure>
+        <img alt="">
+        <figcaption></figcaption>
+      </figure>
+      <button class="lb-nav lb-next" type="button" aria-label="Fotografia seguinte">&#8250;</button>
+    </div>
 
     <section class="section alt" id="como-funciona">
       <div class="container">
@@ -130,5 +149,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
 </body>
 </html>

@@ -1,0 +1,42 @@
+# Rebuilds the gallery whenever photos are added to or removed from galeria/fotos/.
+# Makes web-size images and thumbnails, updates galeria/galeria.json and commits
+# the result, which Render then deploys.
+name: Atualizar galeria
+
+on:
+  push:
+    branches: [main]
+    paths: ['galeria/fotos/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: galeria
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm run galeria
+      - name: Commit gallery
+        run: |
+          git add galeria/web galeria/mini galeria/galeria.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualizar galeria"
+          git pull --rebase origin main
+          git push
