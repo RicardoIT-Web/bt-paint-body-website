@@ -13,7 +13,7 @@ The site will be a fully responsive static website (phone, tablet and desktop) t
 - **Contact shortcuts**: tap-to-call, WhatsApp and map links for mobile users.
 - **Portuguese first**, with English as an option.
 
-The photo upload is the only part that needs something outside a static site, because files have to be stored and delivered to the owner. The plan is to use a hosted form service that accepts file uploads (for example Formspree, Netlify Forms or a small serverless function) so the site itself stays static and free/cheap to host.
+The photo upload is the only part that needs something outside a static site. The quote form posts to the small admin app on Render (`admin/pedidos.js`), which emails the request to the owner with the photos attached, using Resend's free email API. Photos are shrunk in the customer's browser first, so up to 8 fit in one email. Nothing is stored on the server. See `admin/README.md` for setup.
 
 ## Project structure
 
@@ -39,7 +39,7 @@ The photo upload is the only part that needs something outside a static site, be
         └── source/                  # original supplied file + transparency script
 ```
 
-Before going live, set the form `action` in `index.html` to a real endpoint (e.g. a Formspree form ID) so photo uploads reach the owner.
+The form `action` in `index.html` points at the admin app (`https://bt-galeria-admin.onrender.com/api/pedido`). If the site moves to a custom domain, add it to `SITE_ORIGINS` in the admin app's Render settings.
 
 ## Gallery of past works
 
@@ -57,7 +57,7 @@ Instructions in Portuguese for the owner are in `galeria/fotos/LEIA-ME.md`.
 
 ## Pending actions
 
-- [ ] **Connect the quote form to Formspree** (or similar): create a form, then replace `YOUR_FORM_ID` in the form `action` in `index.html`. Until then the photo upload only works as a demo and nothing reaches the owner.
+- [ ] **Turn on quote emails**: create a free Resend account with the address that should receive requests, then set `RESEND_API_KEY` and `QUOTE_TO` in the admin app on Render (steps in `admin/README.md`). Until then the form tells customers to phone instead.
 - [ ] Services section was removed for now; bring it back if wanted.
 
 ## Running it locally

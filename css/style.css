@@ -153,3 +153,14 @@ body.lb-open { overflow: hidden; }
 .gallery-empty { color: var(--muted); font-size: 1.05rem; }
 .gallery-cta { text-align: center; margin: 36px 0 0; }
 .nav a[aria-current="page"] { color: var(--green); }
+
+/* Quote form: hidden spam trap, links inside the consent text */
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.check a { color: var(--green-text); text-decoration: underline; }
+.site-footer a { color: inherit; text-decoration: underline; }
+
+/* Privacy page */
+.legal h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+.legal p, .legal li { line-height: 1.65; }
+.legal ul { padding-left: 1.2em; }
+.legal a { color: var(--green-text); }
