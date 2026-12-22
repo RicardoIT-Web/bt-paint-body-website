@@ -57,6 +57,14 @@
   }
 
   input.addEventListener('change', function () { addFiles(input.files); });
+  // Camera button: a separate input (no name) whose photo joins the same list,
+  // so it is sent with the form as one of the "fotos".
+  var camera = document.getElementById('camera');
+  camera.addEventListener('change', function () {
+    addFiles(camera.files);
+    camera.value = '';
+    if (files.length) list.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
   ['dragover', 'dragenter'].forEach(function (ev) {
     drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
   });
