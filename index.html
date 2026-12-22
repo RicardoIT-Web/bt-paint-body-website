@@ -91,11 +91,19 @@
           <label>Data preferida para visita (opcional)<input type="date" name="data_preferida"></label>
 
           <div class="drop" id="drop">
-            <label for="photos" class="drop-label">
-              <strong>Adicionar fotografias</strong>
-              <span>Toque para escolher ou tirar fotos (até 8, máx. 10 MB cada)</span>
-            </label>
-            <input id="photos" type="file" name="fotos" accept="image/*" multiple>
+            <div class="pick-row">
+              <label class="pick pick-camera">
+                <input id="camera" type="file" accept="image/*" capture="environment">
+                <strong>📷 Tirar fotografia</strong>
+                <span>abre a câmara do telemóvel</span>
+              </label>
+              <label class="pick">
+                <input id="photos" type="file" name="fotos" accept="image/*" multiple>
+                <strong>Escolher fotografias</strong>
+                <span>da galeria ou do computador</span>
+              </label>
+            </div>
+            <p class="drop-hint">Até 8 fotografias, máx. 10 MB cada. Também pode arrastá-las para aqui.</p>
             <ul id="previews" class="previews" aria-live="polite"></ul>
           </div>
 
