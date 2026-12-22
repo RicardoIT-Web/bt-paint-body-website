@@ -97,6 +97,7 @@ h3 { font-size: 1.05rem; }
 .site-footer { background: var(--bg); border-top: 1px solid var(--line); padding: 28px 0; text-align: center; font-size: .9rem; color: var(--muted); }
 .site-footer .container { display: grid; justify-items: center; gap: 8px; }
 .site-footer p { margin: 0; }
+.site-footer a { color: inherit; white-space: nowrap; }
 
 @media (max-width: 860px) {
   .hero-grid, .contact-grid { grid-template-columns: 1fr; }
