@@ -32,7 +32,9 @@ On the free plan the service sleeps after 15 minutes without use, so the first v
 ## Security notes
 
 - Sessions are signed, HttpOnly, Secure, SameSite=Strict cookies that last 12 hours.
-- After 5 wrong passwords from one address, login is blocked for 15 minutes.
+- After 5 wrong passwords from one address, that address is blocked for 15 minutes. After 30 wrong passwords in an hour from anywhere, all logins pause for 30 minutes. The counters reset when the service restarts, so use a long random `ADMIN_PASSWORD` (16+ characters).
+- Requests before login are limited to 10 KB; only signed-in photo uploads may be large.
+- Errors return a short message, never internal details.
 - The token can only touch this one repository. If it leaks, revoke it on GitHub and make a new one.
 
 ## Running locally
