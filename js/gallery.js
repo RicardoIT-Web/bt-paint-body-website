@@ -1,7 +1,7 @@
 // Gallery of past works. Photos come from galeria/galeria.json, which is
 // generated from the photos the owner uploads to galeria/fotos/.
 (function () {
-  var PAGE = 12;
+  var PAGE = 24;
   var section = document.getElementById('trabalhos');
   var grid = document.getElementById('gallery');
   var more = document.getElementById('gallery-more');
@@ -14,12 +14,18 @@
     .then(function (r) { return r.ok ? r.json() : { photos: [] }; })
     .then(function (data) {
       photos = (data && data.photos) || [];
-      if (!photos.length) return;
       section.hidden = false;
+      if (!photos.length) { showEmpty(); return; }
       document.querySelectorAll('[data-gallery-link]').forEach(function (a) { a.hidden = false; });
       showMore();
     })
-    .catch(function () { /* no gallery yet: section stays hidden */ });
+    .catch(showEmpty);
+
+  function showEmpty() {
+    section.hidden = false;
+    var empty = document.getElementById('gallery-empty');
+    if (empty) empty.hidden = false;
+  }
 
   function label(p, i) { return p.caption || 'Trabalho realizado ' + (i + 1); }
 
