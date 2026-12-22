@@ -29,6 +29,7 @@ The photo upload is the only part that needs something outside a static site, be
 │   ├── web/ , mini/         # generated web images and thumbnails
 │   └── galeria.json         # generated list the site reads
 ├── scripts/build-gallery.mjs# builds the gallery (run by the GitHub Action)
+├── admin/                   # owner login to add/remove gallery photos (Render web service)
 └── assets/
     └── logo/
         ├── logo.png                 # main badge, transparent background (full size)
@@ -43,7 +44,9 @@ Before going live, set the form `action` in `index.html` to a real endpoint (e.g
 
 The "Trabalhos realizados" section shows photos of finished jobs. It stays hidden until there is at least one photo.
 
-To add photos, upload them to `galeria/fotos/` on GitHub (**Add file → Upload files → Commit changes**), from a phone or a computer. A GitHub Action (`.github/workflows/galeria.yml`) then makes web-size images and thumbnails in `galeria/web/` and `galeria/mini/`, updates `galeria/galeria.json` and commits them, and Render redeploys the site. It takes a few minutes. Deleting a photo from `galeria/fotos/` removes it from the site the same way.
+The owner adds and removes photos from the **admin page** (`admin/`, a small app on Render with a username and password, no GitHub account needed). See [admin/README.md](admin/README.md).
+
+Photos can also be uploaded straight to `galeria/fotos/` on GitHub (**Add file → Upload files → Commit changes**), from a phone or a computer. A GitHub Action (`.github/workflows/galeria.yml`) then makes web-size images and thumbnails in `galeria/web/` and `galeria/mini/`, updates `galeria/galeria.json` and commits them, and Render redeploys the site. It takes a few minutes. Deleting a photo from `galeria/fotos/` removes it from the site the same way.
 
 - The file name becomes the caption (`Peugeot 308 - para-choques.jpg` → "Peugeot 308 - para-choques"). Camera names such as `IMG_1234.jpg` get no caption.
 - Newest photos are shown first, 12 at a time with a "Ver mais" button.
