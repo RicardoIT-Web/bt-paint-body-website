@@ -3,7 +3,35 @@
   var $ = function (id) { return document.getElementById(id); };
   var queue = []; // { file, url, caption }
 
-  function say(el, text, cls) { el.textContent = text || ''; el.className = 'msg ' + (cls || ''); }
+  function say(el, text, cls) {
+    // Only the latest message stays on the page, so an old error doesn't linger
+    if (text) Array.prototype.forEach.call(document.querySelectorAll('.msg'), function (m) {
+      if (m !== el) { m.textContent = ''; m.className = 'msg'; }
+    });
+    el.textContent = text || ''; el.className = 'msg ' + (cls || '');
+    if (text && (cls === 'ok' || cls === 'error')) toast(text, cls);
+  }
+
+  // Notification that drops in at the top of the screen, wherever the page is
+  // scrolled, so results and errors are always seen on a phone.
+  var toastTimer = null;
+  function toast(text, cls) {
+    var t = $('toast');
+    t.textContent = text;
+    t.className = 'toast ' + cls;
+    t.setAttribute('role', cls === 'error' ? 'alert' : 'status');
+    t.hidden = false;
+    void t.offsetWidth; // restart the slide-in
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, cls === 'error' ? 7000 : 4500);
+  }
+  function hideToast() {
+    var t = $('toast');
+    t.classList.remove('show');
+    setTimeout(function () { if (!t.classList.contains('show')) t.hidden = true; }, 300);
+  }
+  $('toast').addEventListener('click', hideToast);
 
   function api(method, url, body) {
     return fetch(url, {
