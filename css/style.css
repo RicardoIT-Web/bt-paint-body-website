@@ -120,8 +120,8 @@ h3 { font-size: 1.05rem; }
 
 .brand img { height: 48px; width: auto; }
 .site-footer img { height: 50px; width: auto; }
-.site-footer .footer-admin { margin: 14px 0 0; font-size: .8rem; }
-.site-footer .footer-credit { margin: 4px 0 0; font-size: .75rem; }
+.site-footer .footer-admin { margin: 0 0 4px; font-size: .8rem; }
+.site-footer .footer-credit { margin: 14px 0 0; font-size: .75rem; }
 .site-footer .footer-admin a, .site-footer .footer-credit a { color: var(--muted); text-decoration: none; }
 .site-footer .footer-admin a:hover, .site-footer .footer-admin a:focus-visible, .site-footer .footer-credit a:hover, .site-footer .footer-credit a:focus-visible { color: var(--green-text); text-decoration: underline; }
 
