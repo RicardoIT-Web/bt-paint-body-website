@@ -39,7 +39,7 @@
       b.dataset.index = i;
       b.setAttribute('aria-label', 'Ver fotografia: ' + label(p, i));
       var img = document.createElement('img');
-      img.src = p.thumb; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      img.src = p.thumb; img.alt = label(p, i); img.loading = 'lazy'; img.decoding = 'async';
       img.width = 600; img.height = 450;
       b.appendChild(img);
       if (p.caption) {

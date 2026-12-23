@@ -22,6 +22,7 @@ The photo upload is the only part that needs something outside a static site, be
 ├── README.md
 ├── index.html               # home page (Portuguese)
 ├── galeria.html             # gallery of past works
+├── robots.txt, sitemap.xml, site.webmanifest
 ├── css/style.css
 ├── js/main.js               # mobile menu, photo previews, form submit
 ├── js/gallery.js            # gallery grid and lightbox
@@ -54,6 +55,28 @@ Photos can also be uploaded straight to `galeria/fotos/` on GitHub (**Add file �
 - To rebuild locally: `npm install && npm run galeria`.
 
 Instructions in Portuguese for the owner are in `galeria/fotos/LEIA-ME.md`.
+
+## SEO (search engines)
+
+The home page is set up for local search in Santiago do Cacém:
+
+- Title, description and visible text mention "pintura e bate-chapas" and "Santiago do Cacém".
+- `AutoBodyShop` structured data (JSON-LD in `index.html`) with name, address, phones, opening hours and the Facebook page, so Google can show the business details.
+- Canonical link, Open Graph tags and a 1200×630 sharing image (`assets/logo/og-image.jpg`) for Facebook and WhatsApp previews.
+- `robots.txt`, `sitemap.xml` and `site.webmanifest`.
+- Smaller WebP logos (the hero logo went from 600 KB to 64 KB), which helps page speed.
+
+**When a custom domain is bought**, update the full address everywhere in one go, then commit:
+
+```
+node scripts/set-site-url.mjs https://www.example.pt
+```
+
+Remember to update `<lastmod>` in `sitemap.xml` after big content changes. Things outside the code that matter most for local search:
+
+- Create a **Google Business Profile** for the shop (business.google.com) with the same name, address, phone and hours as the site, and link it to the website. This is what puts the shop on Google Maps.
+- Add the site in **Google Search Console** and submit `sitemap.xml`.
+- Put the website link on the Facebook page.
 
 ## Pending actions
 

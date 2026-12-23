@@ -3,7 +3,8 @@
   "private": true,
   "description": "Static site. Node is only used to build the photo gallery.",
   "scripts": {
-    "galeria": "node scripts/build-gallery.mjs"
+    "galeria": "node scripts/build-gallery.mjs",
+    "site-url": "node scripts/set-site-url.mjs"
   },
   "devDependencies": {
     "sharp": "^0.34.0"
