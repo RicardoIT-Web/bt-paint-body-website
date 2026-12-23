@@ -120,6 +120,9 @@ h3 { font-size: 1.05rem; }
 
 .brand img { height: 48px; width: auto; }
 .site-footer img { height: 50px; width: auto; }
+.site-footer .footer-admin { margin: 14px 0 0; font-size: .8rem; }
+.site-footer .footer-admin a { color: var(--muted); text-decoration: none; }
+.site-footer .footer-admin a:hover, .site-footer .footer-admin a:focus-visible { color: var(--green-text); text-decoration: underline; }
 
 /* Gallery */
 [hidden] { display: none !important; }
@@ -153,6 +156,19 @@ body.lb-open { overflow: hidden; }
 .gallery-empty { color: var(--muted); font-size: 1.05rem; }
 .gallery-cta { text-align: center; margin: 36px 0 0; }
 .nav a[aria-current="page"] { color: var(--green); }
+
+/* Gallery projects */
+.projects { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.projects a { display: grid; gap: 4px; text-decoration: none; color: var(--text); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; padding-bottom: 14px; transition: border-color .2s, transform .2s; }
+.projects a:hover { border-color: var(--green); transform: translateY(-3px); }
+.projects img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 8px; }
+.projects strong { font: 700 1.05rem var(--font-head); color: var(--dark); padding: 0 16px; }
+.projects span { color: var(--muted); font-size: .9rem; padding: 0 16px; }
+.project-back { display: inline-block; font-weight: 600; text-decoration: none; margin-bottom: 14px; }
+.project-view h2 { margin-bottom: 4px; }
+.project-view h2:focus { outline: none; }
+.project-count { color: var(--muted); margin: 0 0 22px; }
+@media (max-width: 560px) { .projects { grid-template-columns: 1fr 1fr; gap: 10px; } .projects strong { font-size: .9rem; padding: 0 10px; } .projects span { font-size: .8rem; padding: 0 10px; } .projects a { padding-bottom: 10px; } }
 
 /* Quote form: hidden spam trap, links inside the consent text */
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

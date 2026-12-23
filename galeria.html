@@ -39,10 +39,17 @@
     <section class="section gallery-page" id="trabalhos">
       <div class="container">
         <h1>Trabalhos realizados</h1>
-        <p class="section-lead">Alguns dos carros que já passaram pela nossa oficina. Toque numa fotografia para a ver em grande.</p>
+        <p class="section-lead" id="projects-lead">Alguns dos carros que já passaram pela nossa oficina. Escolha um projeto para ver as fotografias do trabalho, do início ao fim.</p>
         <p class="gallery-empty" id="gallery-empty" hidden>Em breve, fotografias dos nossos trabalhos.</p>
-        <ul class="gallery" id="gallery"></ul>
-        <button class="btn btn-ghost gallery-more" id="gallery-more" type="button" hidden>Ver mais fotografias</button>
+        <ul class="projects" id="projects"></ul>
+
+        <div class="project-view" id="project-view" hidden>
+          <a class="project-back" href="#">&larr; Todos os projetos</a>
+          <h2 id="project-title" tabindex="-1"></h2>
+          <p class="project-count" id="project-count"></p>
+          <ul class="gallery" id="gallery"></ul>
+          <button class="btn btn-ghost gallery-more" id="gallery-more" type="button" hidden>Ver mais fotografias</button>
+        </div>
         <p class="gallery-cta"><a class="btn" href="index.html#orcamento">Pedir orçamento</a></p>
       </div>
     </section>
@@ -63,6 +70,7 @@
       <img src="assets/logo/logo-600.png" alt="" width="82" height="50">
       <p>&copy; <span id="year">2026</span> Bruno Tiopisto · Pintura e Bate-Chapas · <a href="privacidade.html">Privacidade</a></p>
     </div>
+    <p class="footer-admin"><a href="https://bt-galeria-admin.onrender.com" rel="nofollow">Área reservada</a></p>
   </footer>
 
   <script src="js/main.js"></script>

@@ -1,10 +1,12 @@
 # Fotografias da galeria
 
-Coloque aqui as fotografias dos trabalhos (JPG, PNG ou WebP). O site atualiza-se sozinho em poucos minutos.
+Cada pasta aqui é um projeto (por exemplo `Suzuki Vitara`) e aparece no site com esse nome. Coloque as fotografias (JPG, PNG ou WebP) dentro da pasta do projeto. O site atualiza-se sozinho em poucos minutos.
+
+A forma mais fácil é usar a Área do Bruno (página de administração), onde pode criar projetos e tirar ou escolher fotografias.
 
 **Adicionar fotos pelo telemóvel ou computador**
 
-1. Abra esta pasta no GitHub (`galeria/fotos`).
+1. Abra a pasta do projeto no GitHub (ex.: `galeria/fotos/Suzuki Vitara`).
 2. Carregue em **Add file → Upload files** e escolha as fotografias.
 3. Carregue em **Commit changes**.
 
