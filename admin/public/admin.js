@@ -298,5 +298,11 @@
   }
   $('refresh').addEventListener('click', function () { loadPhotos(); });
 
-  api('GET', '/api/session').then(function (r) { show(r.loggedIn); }).catch(function () { show(false); });
+  api('GET', '/api/session').then(function (r) {
+    // Links back to the public site follow SITE_URL (e.g. after a custom domain)
+    if (/^https?:\/\//.test(r.siteUrl || '')) {
+      Array.prototype.forEach.call(document.querySelectorAll('.site-home, .site-link'), function (a) { a.href = r.siteUrl.replace(/\/?$/, '/'); });
+    }
+    show(r.loggedIn);
+  }).catch(function () { show(false); });
 })();
