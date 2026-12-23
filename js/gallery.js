@@ -1,7 +1,8 @@
-// Gallery of past works. Photos come from galeria/galeria.json, which is
-// generated from the photos the owner uploads to galeria/fotos/.
+// Gallery of past works, organised by project. Data comes from
+// galeria/galeria.json, which is generated from the photos the owner uploads
+// to galeria/fotos/<project>/.
 (function () {
-  var PAGE = 24;
+  var PAGE = 48;
   var section = document.getElementById('trabalhos');
   var grid = document.getElementById('gallery');
   var more = document.getElementById('gallery-more');
@@ -10,14 +11,24 @@
   var boxCap = box.querySelector('figcaption');
   var photos = [], shown = 0, current = 0, lastFocus = null;
 
+  // Projects: the page lists them, and #<project-slug> opens one.
+  var projects = [];
+  var list = document.getElementById('projects');
+  var lead = document.getElementById('projects-lead');
+  var view = document.getElementById('project-view');
+  var title = document.getElementById('project-title');
+  var count = document.getElementById('project-count');
+  var baseTitle = document.title;
+
   fetch('galeria/galeria.json', { cache: 'no-cache' })
-    .then(function (r) { return r.ok ? r.json() : { photos: [] }; })
+    .then(function (r) { return r.ok ? r.json() : {}; })
     .then(function (data) {
-      photos = (data && data.photos) || [];
+      projects = (data && data.projects) || [];
       section.hidden = false;
-      if (!photos.length) { showEmpty(); return; }
-      document.querySelectorAll('[data-gallery-link]').forEach(function (a) { a.hidden = false; });
-      showMore();
+      if (!projects.length) { showEmpty(); return; }
+      renderProjects();
+      route();
+      window.addEventListener('hashchange', route);
     })
     .catch(showEmpty);
 
@@ -25,6 +36,40 @@
     section.hidden = false;
     var empty = document.getElementById('gallery-empty');
     if (empty) empty.hidden = false;
+  }
+
+  function plural(n) { return n + (n === 1 ? ' fotografia' : ' fotografias'); }
+
+  function renderProjects() {
+    projects.forEach(function (p) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + p.slug;
+      var img = document.createElement('img');
+      img.src = p.cover; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      img.width = 600; img.height = 450;
+      var name = document.createElement('strong'); name.textContent = p.name;
+      var n = document.createElement('span'); n.textContent = plural(p.photos.length);
+      a.appendChild(img); a.appendChild(name); a.appendChild(n);
+      li.appendChild(a); list.appendChild(li);
+    });
+  }
+
+  function route() {
+    var slug = decodeURIComponent(location.hash.slice(1));
+    var project = null;
+    projects.forEach(function (p) { if (p.slug === slug) project = p; });
+    if (!box.hidden) close();
+    list.hidden = lead.hidden = !!project;
+    view.hidden = !project;
+    if (!project) { document.title = baseTitle; return; }
+    title.textContent = project.name;
+    count.textContent = plural(project.photos.length);
+    document.title = project.name + ' | ' + baseTitle;
+    photos = project.photos; shown = 0; grid.innerHTML = '';
+    showMore();
+    window.scrollTo(0, 0);
+    title.focus({ preventScroll: true });
   }
 
   function label(p, i) { return p.caption || 'Trabalho realizado ' + (i + 1); }
@@ -86,7 +131,7 @@
     box.hidden = true;
     document.body.classList.remove('lb-open');
     boxImg.removeAttribute('src');
-    if (lastFocus) lastFocus.focus();
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
   }
   function step(d) { current = (current + d + photos.length) % photos.length; render(); }
 

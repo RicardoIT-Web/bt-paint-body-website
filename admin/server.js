@@ -155,54 +155,105 @@ async function gh(method, url, body) {
   return r.status === 204 ? null : r.json();
 }
 
-// Same name rule as scripts/build-gallery.mjs, so we can show the site's thumbnail.
-function slug(file) {
-  return path.basename(file, path.extname(file)).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'foto';
+// Same name rules as scripts/build-gallery.mjs, so we can show the site's thumbnail.
+function slugText(text) {
+  return String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
+const slug = (file) => slugText(path.basename(file, path.extname(file))) || 'foto';
 function captionOf(file) {
   const base = path.basename(file, path.extname(file)).trim();
   if (/^(img|dsc|pxl|photo|foto|image|wa|screenshot)?[\s_-]*[\d_\s-]+(wa\d+)?$/i.test(base)) return '';
   return base.replace(/^\d+[\s_.-]+/, '').replace(/_+/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+// Projects are folders in galeria/fotos/. Photos directly in galeria/fotos/
+// show on the site as "Outros trabalhos".
+const LOOSE = 'Outros trabalhos';
+const KEEP = '.gitkeep'; // GitHub has no empty folders, so a new project gets this file
+function cleanName(text, max) {
+  return String(text || '').replace(/[\\/:*?"<>|#%{}^~[\]`\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim()
+    .replace(/^\.+/, '').slice(0, max);
+}
+
+async function readProjects() {
+  const ref = await gh('GET', `/git/ref/heads/${GITHUB_BRANCH}`);
+  const tree = await gh('GET', `/git/trees/${ref.object.sha}?recursive=1`);
+  const byName = new Map();
+  const get = (name) => byName.get(name) || byName.set(name, { name, photos: [] }).get(name);
+  for (const item of tree.tree) {
+    if (item.type !== 'blob' || !item.path.startsWith(FOLDER + '/')) continue;
+    const parts = item.path.slice(FOLDER.length + 1).split('/');
+    if (parts.length > 2) continue;
+    const folder = parts.length === 2 ? parts[0] : '';
+    const file = parts[parts.length - 1];
+    if (folder && file === KEEP) { get(folder); continue; }
+    if (!EXT.test(file)) continue;
+    get(folder || LOOSE).photos.push({ path: item.path, sha: item.sha, name: file, folder });
+  }
+  return [...byName.values()];
+}
+
 app.get('/api/photos', auth, async (req, res) => {
   try {
-    const list = (await gh('GET', `/contents/${FOLDER}?ref=${GITHUB_BRANCH}`)) || [];
+    const projects = await readProjects();
     let live = new Set();
     try {
       const m = await (await fetch(`${SITE_URL}/galeria/galeria.json`, { cache: 'no-store' })).json();
-      live = new Set((m.photos || []).map((p) => p.thumb));
+      for (const p of m.projects || []) for (const ph of p.photos) live.add(ph.thumb);
     } catch { /* site unreachable: show without thumbnails */ }
-    const photos = list.filter((f) => f.type === 'file' && EXT.test(f.name)).map((f) => {
-      const thumb = `galeria/mini/${slug(f.name)}.webp`;
-      return { name: f.name, sha: f.sha, caption: captionOf(f.name), thumb: live.has(thumb) ? `${SITE_URL}/${thumb}` : null };
-    }).sort((a, b) => a.name.localeCompare(b.name));
-    res.json({ photos });
+    const out = projects.map((p) => {
+      const pslug = slugText(p.name) || 'projeto';
+      const photos = p.photos.map((f) => {
+        const thumb = `galeria/mini/${pslug}/${slug(f.name)}.webp`;
+        return { path: f.path, sha: f.sha, caption: captionOf(f.name), thumb: live.has(thumb) ? `${SITE_URL}/${thumb}` : null };
+      }).sort((a, b) => a.path.localeCompare(b.path));
+      // folder: where uploads for this project go ('' = loose photos)
+      return { name: p.name, folder: p.name === LOOSE && !p.photos.some((f) => f.folder) ? '' : p.name, photos };
+    }).sort((a, b) => (a.folder === '') - (b.folder === '') || a.name.localeCompare(b.name, 'pt'));
+    res.json({ projects: out });
   } catch (e) {
     res.status(502).json({ error: 'Não foi possível ler a galeria. Tente novamente.' });
   }
 });
 
+app.post('/api/projects', auth, sameOrigin, smallJson, async (req, res) => {
+  const name = cleanName(req.body?.name, 60);
+  if (!name) return res.status(400).json({ error: 'Escreva um nome para o projeto.' });
+  try {
+    const projects = await readProjects();
+    const taken = projects.find((p) => slugText(p.name) === slugText(name));
+    if (taken) return res.status(409).json({ error: `Já existe um projeto "${taken.name}".`, name: taken.name });
+    await gh('PUT', `/contents/${FOLDER}/${encodeURIComponent(name)}/${KEEP}`, {
+      message: `Galeria: novo projeto ${name} (admin)`, content: '', branch: GITHUB_BRANCH,
+    });
+    res.json({ ok: true, name });
+  } catch (e) {
+    res.status(502).json({ error: 'Não foi possível criar o projeto. Tente novamente.' });
+  }
+});
+
 function fileName(caption, ext, i) {
   const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 14) + (i ? String(i).padStart(2, '0') : '');
-  const clean = String(caption || '').replace(/[\\/:*?"<>|#%{}^~[\]`\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+  const clean = cleanName(caption, 80);
   return clean ? `${stamp}_${clean}${ext}` : `${stamp}${ext}`;
 }
 
 // Upload several photos as ONE commit (git data API), so the Action runs once.
 app.post('/api/photos', auth, sameOrigin, uploadJson, async (req, res) => {
   const files = Array.isArray(req.body?.files) ? req.body.files : [];
+  const project = cleanName(req.body?.project, 60);
+  if (!project) return res.status(400).json({ error: 'Escolha o projeto.' });
   if (!files.length) return res.status(400).json({ error: 'Escolha pelo menos uma fotografia.' });
   if (files.length > MAX_FILES) return res.status(400).json({ error: `Máximo de ${MAX_FILES} fotografias de cada vez.` });
   const prepared = [];
   for (const [i, f] of files.entries()) {
-    const m = /^data:image\/(jpeg|png|webp);base64,(.+)$/.exec(f.data || '');
+    const m = /^data:image\/(jpeg|png|webp);base64,(.+)$/.exec(f?.data || '');
     if (!m) return res.status(400).json({ error: 'Formato de imagem não suportado.' });
     const bytes = Buffer.from(m[2], 'base64');
     if (bytes.length > MAX_BYTES) return res.status(400).json({ error: 'Fotografia demasiado grande.' });
     const ext = m[1] === 'jpeg' ? '.jpg' : '.' + m[1];
-    prepared.push({ path: `${FOLDER}/${fileName(f.caption, ext, files.length > 1 ? i + 1 : 0)}`, content: m[2] });
+    prepared.push({ path: `${FOLDER}/${project}/${fileName(f.caption, ext, files.length > 1 ? i + 1 : 0)}`, content: m[2] });
   }
   try {
     const ref = await gh('GET', `/git/ref/heads/${GITHUB_BRANCH}`);
@@ -215,7 +266,7 @@ app.post('/api/photos', auth, sameOrigin, uploadJson, async (req, res) => {
     const newTree = await gh('POST', '/git/trees', { base_tree: parent.tree.sha, tree });
     const n = prepared.length;
     const commit = await gh('POST', '/git/commits', {
-      message: `Galeria: adicionar ${n} fotografia${n > 1 ? 's' : ''} (admin)`,
+      message: `Galeria: adicionar ${n} fotografia${n > 1 ? 's' : ''} a ${project} (admin)`,
       tree: newTree.sha, parents: [ref.object.sha],
     });
     await gh('PATCH', `/git/refs/heads/${GITHUB_BRANCH}`, { sha: commit.sha });
@@ -225,12 +276,15 @@ app.post('/api/photos', auth, sameOrigin, uploadJson, async (req, res) => {
   }
 });
 
-app.delete('/api/photos/:name', auth, sameOrigin, async (req, res) => {
-  const name = path.basename(req.params.name);
-  if (!EXT.test(name) || !req.query.sha) return res.status(400).json({ error: 'Pedido inválido.' });
+// Delete one photo: ?path=galeria/fotos/<project>/<file>&sha=<blob sha>
+app.delete('/api/photos', auth, sameOrigin, async (req, res) => {
+  const p = String(req.query.path || '');
+  const rest = p.startsWith(FOLDER + '/') ? p.slice(FOLDER.length + 1).split('/') : [];
+  const ok = rest.length >= 1 && rest.length <= 2 && rest.every((x) => x && !x.startsWith('.')) && EXT.test(rest[rest.length - 1]);
+  if (!ok || !req.query.sha) return res.status(400).json({ error: 'Pedido inválido.' });
   try {
-    await gh('DELETE', `/contents/${FOLDER}/${encodeURIComponent(name)}`, {
-      message: `Galeria: remover ${name} (admin)`, sha: String(req.query.sha), branch: GITHUB_BRANCH,
+    await gh('DELETE', `/contents/${p.split('/').map(encodeURIComponent).join('/')}`, {
+      message: `Galeria: remover ${rest.join('/')} (admin)`, sha: String(req.query.sha), branch: GITHUB_BRANCH,
     });
     res.json({ ok: true });
   } catch (e) {
