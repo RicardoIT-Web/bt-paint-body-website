@@ -233,6 +233,41 @@ app.post('/api/projects', auth, sameOrigin, smallJson, async (req, res) => {
   }
 });
 
+// Rename a project: moves every file in the folder in ONE commit, keeping
+// the photos (same files, captions and upload order).
+app.post('/api/projects/rename', auth, sameOrigin, smallJson, async (req, res) => {
+  const from = String(req.body?.from || '');
+  const to = cleanName(req.body?.to, 60);
+  if (!to) return res.status(400).json({ error: 'Escreva o novo nome do projeto.' });
+  if (to === from) return res.json({ ok: true, name: to });
+  try {
+    const ref = await gh('GET', `/git/ref/heads/${GITHUB_BRANCH}`);
+    const parent = await gh('GET', `/git/commits/${ref.object.sha}`);
+    const tree = await gh('GET', `/git/trees/${parent.tree.sha}?recursive=1`);
+    const prefix = `${FOLDER}/${from}/`;
+    const moving = tree.tree.filter((i) => i.type === 'blob' && i.path.startsWith(prefix));
+    if (!from || from.includes('/') || !moving.length) return res.status(404).json({ error: 'Projeto não encontrado. Atualize a página.' });
+    const folders = new Set(tree.tree.filter((i) => i.path.startsWith(FOLDER + '/')).map((i) => i.path.slice(FOLDER.length + 1).split('/'))
+      .filter((p) => p.length === 2).map((p) => p[0]));
+    const clash = [...folders].find((f) => f !== from && slugText(f) === slugText(to));
+    if (clash || (to === LOOSE)) return res.status(409).json({ error: `Já existe um projeto "${clash || LOOSE}". Escolha outro nome.` });
+    const changes = [];
+    for (const i of moving) {
+      changes.push({ path: `${FOLDER}/${to}/${i.path.slice(prefix.length)}`, mode: i.mode, type: 'blob', sha: i.sha });
+      changes.push({ path: i.path, mode: i.mode, type: 'blob', sha: null });
+    }
+    const newTree = await gh('POST', '/git/trees', { base_tree: parent.tree.sha, tree: changes });
+    const commit = await gh('POST', '/git/commits', {
+      message: `Galeria: mudar o nome do projeto ${from} para ${to} (admin)`,
+      tree: newTree.sha, parents: [ref.object.sha],
+    });
+    await gh('PATCH', `/git/refs/heads/${GITHUB_BRANCH}`, { sha: commit.sha });
+    res.json({ ok: true, name: to });
+  } catch (e) {
+    res.status(502).json({ error: 'Não foi possível mudar o nome. Tente novamente.' });
+  }
+});
+
 function fileName(caption, ext, i) {
   const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 14) + (i ? String(i).padStart(2, '0') : '');
   const clean = cleanName(caption, 80);

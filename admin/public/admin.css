@@ -47,3 +47,5 @@ select { width: 100%; padding: 12px; border: 1px solid #c3cbd0; border-radius: 1
 .proj summary { cursor: pointer; display: flex; gap: 10px; align-items: baseline; padding: 6px 0; }
 .proj summary span { color: var(--muted); font-size: .9rem; }
 @media (max-width: 480px) { .project-pick { grid-template-columns: 1fr; } .btn-outline { width: 100%; } }
+.rename { margin: 4px 0 10px; }
+.rename .link { padding-left: 0; }

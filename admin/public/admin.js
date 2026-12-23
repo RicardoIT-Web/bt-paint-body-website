@@ -149,10 +149,48 @@
       .then(function () { btn.disabled = false; });
   });
 
+  // Rename a project (all its photos move with it)
+  function renameForm(proj) {
+    var wrap = document.createElement('div'); wrap.className = 'rename';
+    var open = document.createElement('button');
+    open.type = 'button'; open.className = 'link'; open.textContent = '✎ Mudar nome do projeto';
+    var form = document.createElement('form'); form.hidden = true; form.className = 'new-project';
+    var label = document.createElement('label'); label.textContent = 'Novo nome';
+    var input = document.createElement('input'); input.maxLength = 60; input.value = proj.name; input.autocomplete = 'off';
+    label.appendChild(input);
+    var actions = document.createElement('div'); actions.className = 'new-project-actions';
+    var save = document.createElement('button'); save.type = 'submit'; save.className = 'btn'; save.textContent = 'Guardar nome';
+    var cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'link'; cancel.textContent = 'Cancelar';
+    var msg = document.createElement('p'); msg.className = 'msg'; msg.setAttribute('role', 'status');
+    actions.appendChild(save); actions.appendChild(cancel);
+    form.appendChild(label); form.appendChild(actions); form.appendChild(msg);
+    open.addEventListener('click', function () { form.hidden = false; open.hidden = true; input.focus(); input.select(); });
+    cancel.addEventListener('click', function () { form.hidden = true; open.hidden = false; input.value = proj.name; say(msg, ''); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var to = input.value.trim();
+      if (!to) { say(msg, 'Escreva o novo nome do projeto.', 'error'); return; }
+      if (to === proj.name) { cancel.click(); return; }
+      save.disabled = true; say(msg, 'A mudar o nome…');
+      api('POST', '/api/projects/rename', { from: proj.folder, to: to })
+        .then(function (r) {
+          var wasSelected = $('project').value === proj.folder;
+          if (wasSelected || remembered() === proj.folder) remember(r.name);
+          return loadPhotos(wasSelected ? r.name : '').then(function () {
+            say($('list-msg'), 'Nome mudado para "' + r.name + '". O site atualiza em poucos minutos.', 'ok');
+          });
+        })
+        .catch(function (err) { say(msg, err.message, 'error'); })
+        .then(function () { save.disabled = false; });
+    });
+    wrap.appendChild(open); wrap.appendChild(form);
+    return wrap;
+  }
+
   // ---- photos already in the gallery, by project ----
   function loadPhotos(select) {
     say($('list-msg'), 'A carregar…');
-    api('GET', '/api/photos').then(function (r) {
+    return api('GET', '/api/photos').then(function (r) {
       var box = $('photos'); box.innerHTML = '';
       fillProjects(r.projects, typeof select === 'string' ? select : '');
       say($('list-msg'), r.projects.length ? '' : 'Ainda não há projetos. Crie o primeiro com "+ Novo projeto".');
@@ -163,6 +201,7 @@
         var nm = document.createElement('strong'); nm.textContent = proj.name;
         var ct = document.createElement('span'); ct.textContent = proj.photos.length + (proj.photos.length === 1 ? ' fotografia' : ' fotografias');
         sum.appendChild(nm); sum.appendChild(ct); group.appendChild(sum);
+        if (proj.folder) group.appendChild(renameForm(proj));
         if (!proj.photos.length) {
           var empty = document.createElement('p'); empty.className = 'hint';
           empty.textContent = 'Sem fotografias. Só aparece no site depois de adicionar a primeira.';
