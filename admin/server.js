@@ -131,7 +131,7 @@ app.post('/api/login', sameOrigin, smallJson, (req, res) => {
   res.json({ ok: true });
 });
 app.post('/api/logout', (req, res) => { res.clearCookie(COOKIE, cookieOpts); res.json({ ok: true }); });
-app.get('/api/session', (req, res) => res.json({ loggedIn: validToken(cookie(req, COOKIE)) }));
+app.get('/api/session', (req, res) => res.json({ loggedIn: validToken(cookie(req, COOKIE)), siteUrl: SITE_URL }));
 
 // ---------- GitHub ----------
 async function gh(method, url, body) {
