@@ -215,6 +215,43 @@
     return wrap;
   }
 
+  // Delete a project with all its photos, after a clear confirmation
+  function deleteProject(proj) {
+    var wrap = document.createElement('div'); wrap.className = 'delete-project';
+    var open = document.createElement('button');
+    open.type = 'button'; open.className = 'link del'; open.textContent = '🗑 Apagar projeto';
+    var panel = document.createElement('div'); panel.className = 'confirm-delete'; panel.hidden = true;
+    panel.setAttribute('role', 'alertdialog');
+    var n = proj.photos.length;
+    var title = document.createElement('strong');
+    title.textContent = 'Apagar o projeto "' + proj.name + '"?';
+    var text = document.createElement('p');
+    text.textContent = n
+      ? 'As ' + (n === 1 ? '1 fotografia' : n + ' fotografias') + ' deste projeto vão ser retiradas do site.'
+      : 'Este projeto ainda não tem fotografias.';
+    var actions = document.createElement('div'); actions.className = 'new-project-actions';
+    var yes = document.createElement('button'); yes.type = 'button'; yes.className = 'btn btn-danger';
+    yes.textContent = n ? 'Sim, apagar projeto e ' + (n === 1 ? '1 fotografia' : n + ' fotografias') : 'Sim, apagar projeto';
+    var no = document.createElement('button'); no.type = 'button'; no.className = 'link'; no.textContent = 'Cancelar';
+    actions.appendChild(yes); actions.appendChild(no);
+    panel.appendChild(title); panel.appendChild(text); panel.appendChild(actions);
+    open.addEventListener('click', function () { panel.hidden = false; open.hidden = true; no.focus(); });
+    no.addEventListener('click', function () { panel.hidden = true; open.hidden = false; open.focus(); });
+    yes.addEventListener('click', function () {
+      yes.disabled = no.disabled = true;
+      api('POST', '/api/projects/delete', { folder: proj.folder })
+        .then(function (r) {
+          if (remembered() === proj.folder) remember('');
+          return loadPhotos('').then(function () {
+            say($('list-msg'), 'Projeto "' + r.name + '" apagado. O site atualiza em poucos minutos.', 'ok');
+          });
+        })
+        .catch(function (err) { yes.disabled = no.disabled = false; say($('list-msg'), err.message, 'error'); });
+    });
+    wrap.appendChild(open); wrap.appendChild(panel);
+    return wrap;
+  }
+
   // ---- photos already in the gallery, by project ----
   function loadPhotos(select) {
     say($('list-msg'), 'A carregar…');
@@ -230,6 +267,7 @@
         var ct = document.createElement('span'); ct.textContent = proj.photos.length + (proj.photos.length === 1 ? ' fotografia' : ' fotografias');
         sum.appendChild(nm); sum.appendChild(ct); group.appendChild(sum);
         if (proj.folder) group.appendChild(renameForm(proj));
+        if (proj.folder) group.appendChild(deleteProject(proj));
         if (!proj.photos.length) {
           var empty = document.createElement('p'); empty.className = 'hint';
           empty.textContent = 'Sem fotografias. Só aparece no site depois de adicionar a primeira.';

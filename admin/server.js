@@ -268,6 +268,34 @@ app.post('/api/projects/rename', auth, sameOrigin, smallJson, async (req, res) =
   }
 });
 
+// Delete a project and all its photos in ONE commit. The files stay in the
+// repository's history, so a deleted project can be restored from GitHub.
+app.post('/api/projects/delete', auth, sameOrigin, smallJson, async (req, res) => {
+  const folder = String(req.body?.folder || '');
+  if (!folder || folder.includes('/') || folder.startsWith('.')) return res.status(400).json({ error: 'Pedido inválido.' });
+  try {
+    const ref = await gh('GET', `/git/ref/heads/${GITHUB_BRANCH}`);
+    const parent = await gh('GET', `/git/commits/${ref.object.sha}`);
+    const tree = await gh('GET', `/git/trees/${parent.tree.sha}?recursive=1`);
+    const prefix = `${FOLDER}/${folder}/`;
+    const removing = tree.tree.filter((i) => i.type === 'blob' && i.path.startsWith(prefix));
+    if (!removing.length) return res.status(404).json({ error: 'Projeto não encontrado. Atualize a página.' });
+    const photos = removing.filter((i) => EXT.test(i.path)).length;
+    const newTree = await gh('POST', '/git/trees', {
+      base_tree: parent.tree.sha,
+      tree: removing.map((i) => ({ path: i.path, mode: i.mode, type: 'blob', sha: null })),
+    });
+    const commit = await gh('POST', '/git/commits', {
+      message: `Galeria: apagar o projeto ${folder} (${photos} fotografia${photos === 1 ? '' : 's'}) (admin)`,
+      tree: newTree.sha, parents: [ref.object.sha],
+    });
+    await gh('PATCH', `/git/refs/heads/${GITHUB_BRANCH}`, { sha: commit.sha });
+    res.json({ ok: true, name: folder, photos });
+  } catch (e) {
+    res.status(502).json({ error: 'Não foi possível apagar o projeto. Tente novamente.' });
+  }
+});
+
 function fileName(caption, ext, i) {
   const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 14) + (i ? String(i).padStart(2, '0') : '');
   const clean = cleanName(caption, 80);

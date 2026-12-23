@@ -58,3 +58,9 @@ select { width: 100%; padding: 12px; border: 1px solid #c3cbd0; border-radius: 1
 .toast::before { margin-right: 8px; }
 .toast.error::before { content: "⚠"; } .toast.ok::before { content: "✓"; }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+.delete-project { margin: 0 0 10px; }
+.delete-project > .link { padding-left: 0; }
+.confirm-delete { border: 2px solid #c62828; background: #fdecea; border-radius: 12px; padding: 14px; margin: 6px 0 12px; }
+.confirm-delete strong { display: block; color: #8e1c1c; font-size: 1.05rem; margin-bottom: 4px; }
+.confirm-delete p { margin: 0 0 12px; }
+.btn-danger { background: #c62828; color: #fff; width: auto; }
