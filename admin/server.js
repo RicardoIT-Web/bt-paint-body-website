@@ -5,6 +5,7 @@
 import express from 'express';
 import crypto from 'node:crypto';
 import path from 'node:path';
+import { router as pedidos, configured as pedidosConfigured } from './pedidos.js';
 
 const {
   ADMIN_USER = 'bruno',
@@ -326,6 +327,10 @@ app.delete('/api/photos', auth, sameOrigin, async (req, res) => {
     res.status(502).json({ error: 'Não foi possível remover a fotografia.' });
   }
 });
+
+// Quote requests from the public site (see pedidos.js)
+app.use(pedidos);
+if (!pedidosConfigured) console.warn('Quote form email not configured: set RESEND_API_KEY and QUOTE_TO');
 
 app.get('/healthz', (req, res) => res.send('ok'));
 app.use(express.static(path.join(path.dirname(new URL(import.meta.url).pathname), 'public'), { index: 'index.html' }));

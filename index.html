@@ -77,8 +77,9 @@
         <h2>Pedir orçamento</h2>
         <p class="section-lead">Preencha os dados e junte fotografias dos danos. Quanto melhores as fotos, mais rigoroso o orçamento.</p>
 
-        <!-- Troque o action pelo endpoint do serviço de formulários (ex.: Formspree) antes de publicar. -->
-        <form id="quote-form" class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" enctype="multipart/form-data" novalidate>
+        <!-- Enviado para a app do Bruno no Render (admin/pedidos.js), que manda o pedido por email. -->
+        <form id="quote-form" class="form" action="https://bt-galeria-admin.onrender.com/api/pedido" method="POST" enctype="multipart/form-data" novalidate>
+          <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
           <div class="row">
             <label>Nome *<input type="text" name="nome" autocomplete="name" required></label>
             <label>Telemóvel *<input type="tel" name="telefone" autocomplete="tel" inputmode="tel" required></label>
@@ -107,7 +108,7 @@
             <ul id="previews" class="previews" aria-live="polite"></ul>
           </div>
 
-          <label class="check"><input type="checkbox" name="consentimento" required> Aceito que o Bruno utilize os meus dados e fotografias apenas para preparar o orçamento. *</label>
+          <label class="check"><input type="checkbox" name="consentimento" required> <span>Aceito que o Bruno utilize os meus dados e fotografias apenas para preparar o orçamento, como explicado na <a href="privacidade.html">política de privacidade</a>. *</span></label>
           <p id="form-msg" class="form-msg" role="status"></p>
           <button class="btn" type="submit">Enviar pedido</button>
         </form>
@@ -134,7 +135,7 @@
     <div class="container">
       <p class="footer-admin"><a href="https://bt-galeria-admin.onrender.com" rel="nofollow">Área reservada</a></p>
       <img src="assets/logo/logo-600.png" alt="" width="82" height="50">
-      <p>&copy; <span id="year">2026</span> Bruno Tiopisto · Pintura e Bate-Chapas</p>
+      <p>&copy; <span id="year">2026</span> Bruno Tiopisto · Pintura e Bate-Chapas · <a href="privacidade.html">Privacidade</a></p>
     </div>
     <p class="footer-credit">Produzido por <a href="https://webitlabs.eu" target="_blank" rel="noopener">webitlabs.eu</a></p>
   </footer>

@@ -170,3 +170,14 @@ body.lb-open { overflow: hidden; }
 .project-view h2:focus { outline: none; }
 .project-count { color: var(--muted); margin: 0 0 22px; }
 @media (max-width: 560px) { .projects { grid-template-columns: 1fr 1fr; gap: 10px; } .projects strong { font-size: .9rem; padding: 0 10px; } .projects span { font-size: .8rem; padding: 0 10px; } .projects a { padding-bottom: 10px; } }
+
+/* Quote form: hidden spam trap, links inside the consent text */
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.check a { color: var(--green-text); text-decoration: underline; }
+.site-footer a { color: inherit; text-decoration: underline; }
+
+/* Privacy page */
+.legal h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+.legal p, .legal li { line-height: 1.65; }
+.legal ul { padding-left: 1.2em; }
+.legal a { color: var(--green-text); }

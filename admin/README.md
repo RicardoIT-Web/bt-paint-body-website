@@ -1,4 +1,4 @@
-# Gallery admin (Área do Bruno)
+# Gallery admin (Área do Bruno) and quote emails
 
 A small Node app where the shop owner signs in with a username and password and adds or removes gallery photos, with no GitHub account.
 
@@ -28,6 +28,23 @@ On the free plan the service sleeps after 15 minutes without use, so the first v
 | `GITHUB_REPO` | Default `RicardoIT-Web/bt-paint-body-website` |
 | `GITHUB_BRANCH` | Default `main` |
 | `SITE_URL` | Live site, used to show thumbnails. Default `https://bt-paint-body-website.onrender.com` |
+| `RESEND_API_KEY` | Resend API key for quote emails. Set it in Render only. |
+| `QUOTE_TO` | Address that receives quote requests (comma-separate several). |
+| `QUOTE_FROM` | Sender. Default `Site BT Pintura <onboarding@resend.dev>`; change it only after verifying a domain in Resend. |
+| `SITE_ORIGINS` | Sites allowed to post the quote form, comma-separated. Default `SITE_URL`. Add a custom domain here when there is one. |
+
+## Quote requests (`POST /api/pedido`)
+
+The "Pedir orçamento" form on the site posts here. The app emails the request to `QUOTE_TO` with the photos attached, through Resend's HTTPS API (Render's free plan blocks SMTP). Nothing is saved on the server.
+
+Turning it on:
+
+1. Sign up at resend.com **with the address that should receive the requests**. Without a verified domain, Resend only sends to the account's own address. Free plan: 3,000 emails a month, 100 a day.
+2. In Resend, create an API key with "Sending access".
+3. In Render, open `bt-galeria-admin` > Environment and add `RESEND_API_KEY` (the key) and `QUOTE_TO` (the address). Save; the app restarts.
+4. Send a test request from the site.
+
+Protection: only the site's own address may post; a hidden field catches simple bots; 5 requests an hour per address and 80 a day in total; at most 8 photos of 3 MB each (they arrive at about 0.3 to 0.8 MB after the browser shrinks them). The site wakes the app when the visitor reaches the form, so a sleeping free instance has time to start.
 
 ## Security notes
 
