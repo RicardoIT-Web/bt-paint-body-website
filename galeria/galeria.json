@@ -3,7 +3,7 @@
     {
       "slug": "suzuki-vitara-verde",
       "name": "Suzuki Vitara Verde",
-      "cover": "galeria/mini/suzuki-vitara-verde/2026122219141809.webp",
+      "cover": "galeria/mini/suzuki-vitara-verde/2026122319263406.webp",
       "photos": [
         {
           "src": "galeria/web/suzuki-vitara-verde/2026122219090701-antes.webp",
@@ -276,6 +276,48 @@
           "thumb": "galeria/mini/suzuki-vitara-verde/2026122219141809.webp",
           "w": 1600,
           "h": 901,
+          "caption": ""
+        },
+        {
+          "src": "galeria/web/suzuki-vitara-verde/2026122319263401.webp",
+          "thumb": "galeria/mini/suzuki-vitara-verde/2026122319263401.webp",
+          "w": 1600,
+          "h": 900,
+          "caption": ""
+        },
+        {
+          "src": "galeria/web/suzuki-vitara-verde/2026122319263402.webp",
+          "thumb": "galeria/mini/suzuki-vitara-verde/2026122319263402.webp",
+          "w": 1600,
+          "h": 900,
+          "caption": ""
+        },
+        {
+          "src": "galeria/web/suzuki-vitara-verde/2026122319263403.webp",
+          "thumb": "galeria/mini/suzuki-vitara-verde/2026122319263403.webp",
+          "w": 1600,
+          "h": 900,
+          "caption": ""
+        },
+        {
+          "src": "galeria/web/suzuki-vitara-verde/2026122319263404.webp",
+          "thumb": "galeria/mini/suzuki-vitara-verde/2026122319263404.webp",
+          "w": 1600,
+          "h": 900,
+          "caption": ""
+        },
+        {
+          "src": "galeria/web/suzuki-vitara-verde/2026122319263405.webp",
+          "thumb": "galeria/mini/suzuki-vitara-verde/2026122319263405.webp",
+          "w": 1600,
+          "h": 900,
+          "caption": ""
+        },
+        {
+          "src": "galeria/web/suzuki-vitara-verde/2026122319263406.webp",
+          "thumb": "galeria/mini/suzuki-vitara-verde/2026122319263406.webp",
+          "w": 1600,
+          "h": 900,
           "caption": ""
         }
       ]
