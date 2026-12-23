@@ -43,9 +43,9 @@ Before going live, set the form `action` in `index.html` to a real endpoint (e.g
 
 ## Gallery of past works
 
-The gallery page (`galeria.html`, "Galeria" in the menu) shows photos of finished jobs.
+The gallery page (`galeria.html`, "Galeria" in the menu) shows past jobs **by project**: a card per project (cover = its last photo, newest project first), and opening one (`galeria.html#<project>`) shows its photos. Each project is a folder in `galeria/fotos/` named after the project (e.g. `galeria/fotos/Suzuki Vitara/`); photos placed directly in `galeria/fotos/` show as "Outros trabalhos". Empty project folders are not shown.
 
-The owner adds and removes photos from the **admin page** (`admin/`, a small app on Render with a username and password, no GitHub account needed). See [admin/README.md](admin/README.md).
+The owner creates projects and adds and removes photos from the **admin page** (`admin/`, a small app on Render with a username and password, no GitHub account needed). See [admin/README.md](admin/README.md).
 
 Photos can also be uploaded straight to `galeria/fotos/` on GitHub (**Add file → Upload files → Commit changes**), from a phone or a computer. A GitHub Action (`.github/workflows/galeria.yml`) then makes web-size images and thumbnails in `galeria/web/` and `galeria/mini/`, updates `galeria/galeria.json` and commits them, and Render redeploys the site. It takes a few minutes. Deleting a photo from `galeria/fotos/` removes it from the site the same way.
 

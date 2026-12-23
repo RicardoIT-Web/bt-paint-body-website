@@ -29,7 +29,20 @@
     <section id="app-view" hidden>
       <div class="card">
         <h1>Adicionar fotografias</h1>
-        <p class="hint">Tire uma fotografia ou escolha até 10 da galeria. Pode escrever uma legenda para cada uma (ex.: "Peugeot 308 · para-choques").</p>
+        <p class="hint">Escolha o projeto (por exemplo, o carro em que está a trabalhar). Depois tire uma fotografia ou escolha até 10 da galeria. Pode escrever uma legenda para cada uma (ex.: "Antes", "Pintura").</p>
+        <div class="project-pick">
+          <label>Projeto
+            <select id="project"><option value="">A carregar…</option></select>
+          </label>
+          <button id="new-project" class="btn btn-outline" type="button">+ Novo projeto</button>
+        </div>
+        <form id="new-project-form" class="new-project" hidden>
+          <label>Nome do novo projeto<input id="new-project-name" maxlength="60" placeholder="Ex.: Peugeot 308 cinzento" autocomplete="off"></label>
+          <div class="new-project-actions">
+            <button class="btn" type="submit">Criar projeto</button>
+            <button id="new-project-cancel" class="link" type="button">Cancelar</button>
+          </div>
+        </form>
         <div class="pick-row">
           <label class="pick pick-camera">
             <input id="camera" type="file" accept="image/*" capture="environment">
@@ -49,12 +62,12 @@
 
       <div class="card">
         <div class="row-head">
-          <h2>Fotografias no site</h2>
+          <h2>Projetos e fotografias no site</h2>
           <button id="refresh" class="link" type="button">Atualizar</button>
         </div>
         <p class="hint">Novas fotografias aparecem no site em poucos minutos.</p>
         <p class="msg" id="list-msg" role="status"></p>
-        <ul id="photos" class="photos"></ul>
+        <div id="photos"></div>
       </div>
     </section>
   </main>

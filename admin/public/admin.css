@@ -37,3 +37,15 @@ input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px #
 .pick-camera { background: var(--green); border-style: solid; }
 .pick-camera strong { color: #12170a; } .pick-camera span { color: #1f2a10; }
 @media (max-width: 480px) { .pick-row { grid-template-columns: 1fr; } }
+select { width: 100%; padding: 12px; border: 1px solid #c3cbd0; border-radius: 10px; font: inherit; background: #fff; }
+.project-pick { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; margin-bottom: 14px; }
+.btn-outline { background: #fff; border: 2px solid var(--green-lo); color: var(--green-text); width: auto; padding: 11px 16px; }
+.new-project { background: #f3f5f6; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+.new-project-actions { display: flex; gap: 10px; align-items: center; }
+.new-project-actions .btn { width: auto; }
+.proj { border-top: 1px solid var(--line); padding: 10px 0; }
+.proj summary { cursor: pointer; display: flex; gap: 10px; align-items: baseline; padding: 6px 0; }
+.proj summary span { color: var(--muted); font-size: .9rem; }
+@media (max-width: 480px) { .project-pick { grid-template-columns: 1fr; } .btn-outline { width: 100%; } }
+.rename { margin: 4px 0 10px; }
+.rename .link { padding-left: 0; }
