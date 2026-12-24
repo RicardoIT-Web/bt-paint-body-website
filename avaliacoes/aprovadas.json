@@ -1,3 +1,11 @@
 {
-  "reviews": []
+  "reviews": [
+    {
+      "id": "005fab24-474e-41e8-958c-42ebe00ad97b",
+      "nome": "Ricardo. Suzuki Verde",
+      "texto": "Qualidade TOP!! Muito bom e com atenção aos detalhes. O Bruno é um excelente profissional.",
+      "recomenda": true,
+      "data": "2026-12-24"
+    }
+  ]
 }
