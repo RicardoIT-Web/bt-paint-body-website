@@ -187,3 +187,11 @@ body.lb-open { overflow: hidden; }
 .review blockquote { margin: 0; font-size: .95rem; }
 .reviews-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 @media (max-width: 700px) { .reviews { grid-template-columns: 1fr; } }
+.review-rec.no { color: #b23b2e; }
+.review-form { max-width: 640px; margin-top: 24px; }
+.review-form h3 { margin: 0; }
+.review-form-note { margin: -8px 0 0; color: var(--muted); font-size: .9rem; }
+.recommend { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+.recommend legend { font-weight: 600; font-size: .95rem; padding: 0; margin-bottom: 6px; width: 100%; }
+.form .recommend label { display: flex; align-items: center; gap: 6px; font-weight: 400; }
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

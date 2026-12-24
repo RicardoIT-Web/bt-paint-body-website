@@ -51,7 +51,7 @@
     $('login-view').hidden = loggedIn;
     $('app-view').hidden = !loggedIn;
     $('logout').hidden = !loggedIn;
-    if (loggedIn) loadPhotos();
+    if (loggedIn) { loadReviews(); loadPhotos(); }
   }
 
   // ---- login ----
@@ -297,6 +297,56 @@
     }).catch(function (err) { say($('list-msg'), err.message, 'error'); });
   }
   $('refresh').addEventListener('click', function () { loadPhotos(); });
+
+  // ---- customer reviews ----
+  function fmtDate(iso) {
+    var d = new Date(iso + 'T12:00:00');
+    return isNaN(d) ? '' : d.toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function reviewItem(r, pending) {
+    var li = document.createElement('li');
+    var head = document.createElement('p'); head.className = 'rv-head';
+    var name = document.createElement('strong'); name.textContent = r.nome;
+    var meta = document.createElement('span');
+    meta.textContent = (r.recomenda ? '✓ Recomenda' : '✗ Não recomenda') + ' · ' + fmtDate(r.data);
+    meta.className = r.recomenda ? 'rv-yes' : 'rv-no';
+    head.appendChild(name); head.appendChild(meta);
+    var body = document.createElement('p'); body.className = 'rv-text'; body.textContent = r.texto;
+    var actions = document.createElement('div'); actions.className = 'rv-actions';
+    function act(url, okText, btns) {
+      btns.forEach(function (b) { b.disabled = true; });
+      api('POST', url, { id: r.id })
+        .then(function () { say($('reviews-msg'), okText, 'ok'); loadReviews(true); })
+        .catch(function (err) { btns.forEach(function (b) { b.disabled = false; }); say($('reviews-msg'), err.message, 'error'); });
+    }
+    var del = document.createElement('button'); del.type = 'button'; del.className = 'link del';
+    del.textContent = pending ? 'Apagar' : 'Retirar do site';
+    if (pending) {
+      var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'btn rv-approve'; ok.textContent = 'Aprovar e publicar';
+      ok.addEventListener('click', function () { act('/api/reviews/approve', 'Avaliação aprovada. Aparece no site em poucos minutos.', [ok, del]); });
+      actions.appendChild(ok);
+    }
+    del.addEventListener('click', function () {
+      if (!confirm(pending ? 'Apagar esta avaliação? Não será publicada.' : 'Retirar esta avaliação do site?')) return;
+      act('/api/reviews/delete', pending ? 'Avaliação apagada.' : 'Avaliação retirada. O site atualiza em poucos minutos.', [del]);
+    });
+    actions.appendChild(del);
+    li.appendChild(head); li.appendChild(body); li.appendChild(actions);
+    return li;
+  }
+  function loadReviews(keepMsg) {
+    if (!keepMsg) say($('reviews-msg'), '');
+    return api('GET', '/api/reviews').then(function (r) {
+      var p = $('pending'), a = $('approved');
+      p.innerHTML = ''; a.innerHTML = '';
+      r.pending.forEach(function (x) { p.appendChild(reviewItem(x, true)); });
+      r.approved.forEach(function (x) { a.appendChild(reviewItem(x, false)); });
+      if (!r.pending.length) { var e = document.createElement('li'); e.className = 'rv-empty'; e.textContent = 'Não há avaliações por aprovar.'; p.appendChild(e); }
+      $('pending-count').textContent = r.pending.length; $('pending-count').hidden = !r.pending.length;
+      $('approved-count').textContent = '(' + r.approved.length + ')';
+    }).catch(function (err) { say($('reviews-msg'), err.message, 'error'); });
+  }
+  $('reviews-refresh').addEventListener('click', function () { loadReviews(); });
 
   api('GET', '/api/session').then(function (r) {
     // Links back to the public site follow SITE_URL (e.g. after a custom domain)
