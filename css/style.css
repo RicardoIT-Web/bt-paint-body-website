@@ -179,6 +179,6 @@ body.lb-open { overflow: hidden; }
 .review figcaption { display: grid; gap: 2px; font-size: .9rem; }
 .review figcaption strong { color: var(--dark); }
 .review figcaption span { color: var(--muted); }
-.reviews-empty { background: var(--bg-alt); border-radius: var(--radius); padding: 22px; margin-bottom: 24px; max-width: 60ch; }
-.reviews-empty p { margin: 0; }
+.reviews-score { margin: 0 0 28px; font-size: 1.05rem; color: var(--muted); }
+.reviews-score strong { font: 700 1.6rem var(--font-head); color: var(--green-text); margin-right: 4px; }
 .reviews-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
