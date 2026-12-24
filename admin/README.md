@@ -4,6 +4,12 @@ A small Node app where the shop owner signs in with a username and password and 
 
 How it works: photos are resized in the browser, then the app commits them to `galeria/fotos/` in this repo using a GitHub token. That push runs the **Atualizar galeria** Action, which builds the web images and `galeria/galeria.json`, and Render redeploys the site. New photos show on the site a few minutes later.
 
+## Customer reviews
+
+The home page has a "Deixar a minha avaliação" form. It posts to `POST /api/avaliacao` here (allowed only from `SITE_URL`, or the origins in `SITE_ORIGINS`), and the review is committed to `avaliacoes/pendentes.json`, which is never published. Bruno sees it at the top of the admin page and chooses **Aprovar e publicar** (moves it to `avaliacoes/aprovadas.json`, which the site build publishes and the home page shows) or **Apagar**. Published reviews can be taken down again with **Retirar do site**.
+
+Limits: 3 reviews per hour per address, 30 a day in total, and at most 50 waiting for approval. Links are refused and a hidden honeypot field catches simple bots. Only the name, the text, yes/no recommendation and the date are stored; no email or IP address. The "100% recomendam · 9 avaliações no Facebook" line on the site is about Facebook only and is not changed by these reviews.
+
 ## Hosting (Render)
 
 Web service, free plan, Node runtime:
@@ -27,7 +33,8 @@ On the free plan the service sleeps after 15 minutes without use, so the first v
 | `GITHUB_TOKEN` | Fine-grained GitHub token for this repo only, with **Contents: Read and write**. Set it in Render only. |
 | `GITHUB_REPO` | Default `RicardoIT-Web/bt-paint-body-website` |
 | `GITHUB_BRANCH` | Default `main` |
-| `SITE_URL` | Live site, used to show thumbnails. Default `https://bt-paint-body-website.onrender.com` |
+| `SITE_URL` | Live site, used to show thumbnails and to allow the review form. Default `https://bt-paint-body-website.onrender.com` |
+| `SITE_ORIGINS` | Optional, comma-separated site addresses allowed to send reviews (e.g. after adding a custom domain). Default: `SITE_URL` |
 
 ## Security notes
 

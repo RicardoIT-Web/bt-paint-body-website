@@ -5,6 +5,7 @@
 import express from 'express';
 import crypto from 'node:crypto';
 import path from 'node:path';
+import { reviewsRouter } from './avaliacoes.js';
 
 const {
   ADMIN_USER = 'bruno',
@@ -354,6 +355,9 @@ app.delete('/api/photos', auth, sameOrigin, async (req, res) => {
     res.status(502).json({ error: 'Não foi possível remover a fotografia.' });
   }
 });
+
+// Customer reviews from the public site, approved here (see avaliacoes.js)
+app.use(reviewsRouter({ gh, auth, sameOrigin }));
 
 app.get('/healthz', (req, res) => res.send('ok'));
 app.use(express.static(path.join(path.dirname(new URL(import.meta.url).pathname), 'public'), { index: 'index.html' }));

@@ -29,6 +29,20 @@
     </section>
 
     <section id="app-view" hidden>
+      <div class="card" id="reviews-card">
+        <div class="row-head">
+          <h2>Avaliações por aprovar <span id="pending-count" class="count" hidden></span></h2>
+          <button id="reviews-refresh" class="link" type="button">Atualizar</button>
+        </div>
+        <p class="hint">Avaliações deixadas pelos clientes no site. Só aparecem no site depois de as aprovar.</p>
+        <p class="msg" id="reviews-msg" role="status"></p>
+        <ul id="pending" class="reviews-list"></ul>
+        <details class="proj" id="approved-box">
+          <summary><strong>Avaliações publicadas no site</strong> <span id="approved-count"></span></summary>
+          <ul id="approved" class="reviews-list"></ul>
+        </details>
+      </div>
+
       <div class="card">
         <h1>Adicionar fotografias</h1>
         <p class="hint">Escolha o projeto (por exemplo, o carro em que está a trabalhar). Depois tire uma fotografia ou escolha até 10 da galeria. Pode escrever uma legenda para cada uma (ex.: "Antes", "Pintura").</p>

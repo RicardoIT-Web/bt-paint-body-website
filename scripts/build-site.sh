@@ -19,6 +19,9 @@ for d in $DIRS; do
   if [ -d "$d" ]; then mkdir -p "dist/$d" && cp -R "$d/." "dist/$d/"; fi
 done
 if [ -f galeria/galeria.json ]; then cp galeria/galeria.json dist/galeria/; fi
+# Approved reviews only; pending ones (avaliacoes/pendentes.json) stay private
+mkdir -p dist/avaliacoes
+if [ -f avaliacoes/aprovadas.json ]; then cp avaliacoes/aprovadas.json dist/avaliacoes/; fi
 
 # Originals of the logo are not needed on the site
 rm -rf dist/assets/logo/source
