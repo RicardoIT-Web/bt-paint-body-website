@@ -1,6 +1,83 @@
 {
   "projects": [
     {
+      "slug": "mercedes-cinzento",
+      "name": "Mercedes Cinzento",
+      "cover": "galeria/mini/mercedes-cinzento/2026123113115310.webp",
+      "photos": [
+        {
+          "src": "galeria/web/mercedes-cinzento/2026123113115301.webp",
+          "thumb": "galeria/mini/mercedes-cinzento/2026123113115301.webp",
+          "w": 1600,
+          "h": 901,
+          "caption": ""
+        },
+        {
+          "src": "galeria/web/mercedes-cinzento/2026123113115302.webp",
+          "thumb": "galeria/mini/mercedes-cinzento/2026123113115302.webp",
+          "w": 1600,
+          "h": 901,
+          "caption": ""
+        },
+        {
+          "src": "galeria/web/mercedes-cinzento/2026123113115303.webp",
+          "thumb": "galeria/mini/mercedes-cinzento/2026123113115303.webp",
+          "w": 1600,
+          "h": 901,
+          "caption": ""
+        },
+        {
+          "src": "galeria/web/mercedes-cinzento/2026123113115304.webp",
+          "thumb": "galeria/mini/mercedes-cinzento/2026123113115304.webp",
+          "w": 1600,
+          "h": 901,
+          "caption": ""
+        },
+        {
+          "src": "galeria/web/mercedes-cinzento/2026123113115305.webp",
+          "thumb": "galeria/mini/mercedes-cinzento/2026123113115305.webp",
+          "w": 1600,
+          "h": 901,
+          "caption": ""
+        },
+        {
+          "src": "galeria/web/mercedes-cinzento/2026123113115306.webp",
+          "thumb": "galeria/mini/mercedes-cinzento/2026123113115306.webp",
+          "w": 1600,
+          "h": 901,
+          "caption": ""
+        },
+        {
+          "src": "galeria/web/mercedes-cinzento/2026123113115307.webp",
+          "thumb": "galeria/mini/mercedes-cinzento/2026123113115307.webp",
+          "w": 1600,
+          "h": 901,
+          "caption": ""
+        },
+        {
+          "src": "galeria/web/mercedes-cinzento/2026123113115308.webp",
+          "thumb": "galeria/mini/mercedes-cinzento/2026123113115308.webp",
+          "w": 1600,
+          "h": 900,
+          "caption": ""
+        },
+        {
+          "src": "galeria/web/mercedes-cinzento/2026123113115309.webp",
+          "thumb": "galeria/mini/mercedes-cinzento/2026123113115309.webp",
+          "w": 1600,
+          "h": 901,
+          "caption": ""
+        },
+        {
+          "src": "galeria/web/mercedes-cinzento/2026123113115310.webp",
+          "thumb": "galeria/mini/mercedes-cinzento/2026123113115310.webp",
+          "w": 1600,
+          "h": 901,
+          "caption": ""
+        }
+      ]
+    },
+    {
       "slug": "suzuki-vitara-verde",
       "name": "Suzuki Vitara Verde",
       "cover": "galeria/mini/suzuki-vitara-verde/2026122414424109.webp",
